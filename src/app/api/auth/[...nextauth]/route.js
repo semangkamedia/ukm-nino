@@ -17,25 +17,34 @@ const handler = NextAuth({
       const existingUser = await User.findOne({ email: user.email });
 
       if (!existingUser) {
-        // Pendaftar pertama otomatis jadi admin untuk mempermudah setup awal
         const isFirstUser = (await User.countDocuments({})) === 0;
         await User.create({
           name: user.name,
           email: user.email,
           image: user.image,
           role: isFirstUser ? "admin" : "user",
-          isApproved: isFirstUser ? true : false,
+          isApproved: isFirstUser ? true : false, // Admin otomatis true
         });
       }
       return true;
     },
-    async session({ session }) {
+    // WAJIB: Masukkan data role dan isApproved ke dalam JWT Token terlebih dahulu
+    async jwt({ token, user, trigger, session }) {
       await dbConnect();
-      const dbUser = await User.findOne({ email: session.user.email });
+      const dbUser = await User.findOne({ email: token.email });
       if (dbUser) {
-        session.user.role = dbUser.role;
-        session.user.isApproved = dbUser.isApproved;
-        session.user.id = dbUser._id;
+        token.role = dbUser.role;
+        token.isApproved = dbUser.isApproved;
+        token.id = dbUser._id;
+      }
+      return token;
+    },
+    // Salin data dari JWT Token ke dalam Session browser
+    async session({ session, token }) {
+      if (token) {
+        session.user.role = token.role;
+        session.user.isApproved = token.isApproved;
+        session.user.id = token.id;
       }
       return session;
     },

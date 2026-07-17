@@ -1,15 +1,13 @@
 @import "tailwindcss";
 
-/* src/app/globals.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  /* Palet warna Ungu/Lavender kustom untuk tema mockup */
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-900: #4c1d95;
 
-body {
-  background-color: #f8fafc; /* neutralBg */
-  color: #1e293b;
-  font-family:
-    system-ui,
-    -apple-system,
-    sans-serif;
+  /* Background utama aplikasi */
+  --color-neutralBg: #faf9ff;
 }
