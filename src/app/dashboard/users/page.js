@@ -83,8 +83,8 @@ export default function AdminUsersPage() {
                     : "bg-brand-50 text-brand-600 hover:bg-brand-100"
                 }`}
               >
-                <Check size={14} />
-                {user.isApproved ? "Approved" : "Approve"}
+                <Check size={14} className={user.isApproved ? "" : "hidden"} />
+                {user.isApproved ? "Approved" : "Not Approved"}
               </button>
             </div>
           ))}

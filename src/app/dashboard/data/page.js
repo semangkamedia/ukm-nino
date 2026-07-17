@@ -2,7 +2,7 @@
 "use client";
 import useSWR from "swr";
 import Link from "next/link";
-import { Edit2 } from "lucide-react";
+import { Edit2, Plus, Trash2 } from "lucide-react";
 
 const fetcher = (url) => fetch(url).then((res) => res.json());
 
@@ -11,7 +11,27 @@ export default function DataUmkmPage() {
     data: members,
     error,
     isLoading,
+    mutate,
   } = useSWR("/api/members/grouped", fetcher);
+
+  const handleDelete = async (id, nama) => {
+    if (!window.confirm(`Apakah Anda yakin ingin menghapus data ${nama}?`)) return;
+
+    try {
+      const res = await fetch(`/api/members/${id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        mutate();
+      } else {
+        const err = await res.json();
+        alert(`Gagal menghapus data: ${err.error || "Unknown error"}`);
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Terjadi kesalahan saat menghapus data.");
+    }
+  };
 
   if (isLoading)
     return (
@@ -28,12 +48,27 @@ export default function DataUmkmPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-slate-800">Data Terbina UMKM</h1>
-        <p className="text-xs text-slate-500 mt-0.5">
-          Daftar member aktif yang dikelompokkan per UMKM
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-xl font-bold text-slate-800">Data Terbina UMKM</h1>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Daftar member aktif yang dikelompokkan per UMKM
+          </p>
+        </div>
+        <Link
+          href="/dashboard/data/create"
+          className="inline-flex items-center justify-center gap-2 bg-brand-500 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-brand-600 transition shadow-md shadow-brand-100"
+        >
+          <Plus size={16} />
+          Tambah Data
+        </Link>
       </div>
+
+      {Object.keys(members).length === 0 && (
+        <div className="text-center py-10 text-slate-500 bg-white rounded-3xl border border-slate-100 shadow-sm">
+          Belum ada data member.
+        </div>
+      )}
 
       {Object.keys(members).map((umkmId) => (
         <div
@@ -66,12 +101,22 @@ export default function DataUmkmPage() {
                     </td>
                     <td className="py-3 px-2 text-xs">{member.keterangan}</td>
                     <td className="py-3 px-2 text-center">
-                      <Link
-                        href={`/dashboard/data/${member._id}`}
-                        className="inline-flex p-2 bg-slate-50 text-slate-500 hover:text-brand-500 hover:bg-brand-50 rounded-xl transition"
-                      >
-                        <Edit2 size={14} />
-                      </Link>
+                      <div className="inline-flex items-center gap-1 justify-center">
+                        <Link
+                          href={`/dashboard/data/${member._id}`}
+                          className="p-2 bg-slate-50 text-slate-500 hover:text-brand-500 hover:bg-brand-50 rounded-xl transition"
+                          title="Edit"
+                        >
+                          <Edit2 size={14} />
+                        </Link>
+                        <button
+                          onClick={() => handleDelete(member._id, member.nama)}
+                          className="p-2 bg-slate-50 text-slate-500 hover:text-red-500 hover:bg-red-50 rounded-xl transition"
+                          title="Hapus"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

@@ -6,7 +6,7 @@ import User from "@/models/User";
 export async function PATCH(request, { params }) {
   try {
     await dbConnect();
-    const { id } = params;
+    const { id } = await params;
     const { isApproved } = await request.json();
     const updatedUser = await User.findByIdAndUpdate(
       id,
