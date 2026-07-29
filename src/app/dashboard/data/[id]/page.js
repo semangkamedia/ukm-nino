@@ -1,6 +1,6 @@
 // src/app/dashboard/data/[id]/page.js
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import useSWR from "swr";
 import MemberForm from "@/components/MemberForm";
@@ -17,23 +17,24 @@ export default function EditMemberPage() {
   } = useSWR(`/api/members/${id}`, fetcher);
   const [formData, setFormData] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [prevMember, setPrevMember] = useState(null);
 
-  useEffect(() => {
-    if (member) {
-      setFormData({
-        ukm: member.ukm || 0,
-        umkm: member.umkm || 0,
-        nama: member.nama || "",
-        jk: member.jk || "LK",
-        status: member.status || "AL1",
-        jenisTerbina: member.jenisTerbina || "NON-BINA",
-        pemberdayaan: member.pemberdayaan || "NON-TUGAS",
-        prosesAl3: member.prosesAl3 || "A",
-        keterangan: member.keterangan || "NON-BAYAR",
-        jumlahMajlis: member.jumlahMajlis || 0,
-      });
-    }
-  }, [member]);
+  if (member && member !== prevMember) {
+    setPrevMember(member);
+    setFormData({
+      ukm: member.ukm || 0,
+      umkm: member.umkm || 0,
+      nama: member.nama || "",
+      jk: member.jk || "LK",
+      status: member.status || "AL1",
+      jenisTerbina: member.jenisTerbina || "NON-BINA",
+      pemberdayaan: member.pemberdayaan || "NON-TUGAS",
+      prosesAl3: member.prosesAl3 || "A",
+      keterangan: member.keterangan || "NON-BAYAR",
+      jumlahMajlis: member.jumlahMajlis || 0,
+    });
+  }
+
 
   const handleUpdate = async (e) => {
     e.preventDefault();

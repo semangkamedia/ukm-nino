@@ -39,6 +39,40 @@ export async function GET() {
       { $sort: { _id: 1 } },
     ]);
 
+    // 7. Grafik KETERANGAN: BAYAR vs NON-BAYAR
+    const keteranganCounts = await Member.aggregate([
+      { $group: { _id: "$keterangan", count: { $sum: 1 } } },
+    ]);
+
+    // 8. Breakdown Terbina per UMKM, Status & JK
+    const terbinaByGroup = await Member.aggregate([
+      {
+        $group: {
+          _id: {
+            umkm: "$umkm",
+            status: "$status",
+            jk: "$jk",
+            jenisTerbina: "$jenisTerbina",
+          },
+          count: { $sum: 1 },
+        },
+      },
+    ]);
+
+    // 9. Breakdown Keterangan per Status & JK
+    const keteranganByGroup = await Member.aggregate([
+      {
+        $group: {
+          _id: {
+            status: "$status",
+            jk: "$jk",
+            keterangan: "$keterangan",
+          },
+          count: { $sum: 1 },
+        },
+      },
+    ]);
+
     return NextResponse.json({
       statusCounts,
       umkmCounts,
@@ -46,8 +80,12 @@ export async function GET() {
       pemberdayaanCounts,
       terbinaCounts,
       majlisPerUmkm,
+      keteranganCounts,
+      terbinaByGroup,
+      keteranganByGroup,
     });
   } catch (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
+
