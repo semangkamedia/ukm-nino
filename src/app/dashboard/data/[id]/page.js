@@ -22,16 +22,16 @@ export default function EditMemberPage() {
   if (member && member !== prevMember) {
     setPrevMember(member);
     setFormData({
-      ukm: member.ukm || 0,
-      umkm: member.umkm || 0,
-      nama: member.nama || "",
-      jk: member.jk || "LK",
-      status: member.status || "AL1",
-      jenisTerbina: member.jenisTerbina || "NON-BINA",
-      pemberdayaan: member.pemberdayaan || "NON-TUGAS",
-      prosesAl3: member.prosesAl3 || "A",
-      keterangan: member.keterangan || "NON-BAYAR",
-      jumlahMajlis: member.jumlahMajlis || 0,
+      ukm: member.ukm ?? "",
+      umkm: member.umkm ?? "",
+      nama: member.nama ?? "",
+      jk: member.jk ?? "",
+      status: member.status ?? "",
+      jenisTerbina: member.jenisTerbina ?? "",
+      pemberdayaan: member.pemberdayaan ?? "",
+      prosesAl3: member.prosesAl3 ?? "",
+      keterangan: member.keterangan ?? "",
+      jumlahMajlis: member.jumlahMajlis ?? 0,
     });
   }
 

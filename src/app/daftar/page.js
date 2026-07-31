@@ -9,12 +9,12 @@ export default function RegisterMemberPage() {
     ukm: "",
     umkm: "",
     nama: "",
-    jk: "LK",
-    status: "AL1",
-    jenisTerbina: "HLQ",
-    pemberdayaan: "AKK",
-    prosesAl3: "A",
-    keterangan: "NON-BAYAR",
+    jk: "",
+    status: "",
+    jenisTerbina: "",
+    pemberdayaan: "",
+    prosesAl3: "",
+    keterangan: "",
     jumlahMajlis: "",
   });
   const [loading, setLoading] = useState(false);
@@ -102,6 +102,7 @@ export default function RegisterMemberPage() {
                   setFormData({ ...formData, jk: e.target.value })
                 }
               >
+                <option value="">-- Pilih / Kosong --</option>
                 <option value="LK">Laki-Laki (LK)</option>
                 <option value="PR">Perempuan (PR)</option>
               </select>
@@ -117,6 +118,7 @@ export default function RegisterMemberPage() {
                   setFormData({ ...formData, status: e.target.value })
                 }
               >
+                <option value="">-- Pilih / Kosong --</option>
                 <option value="AL1">AL1</option>
                 <option value="AL2">AL2</option>
                 <option value="AL3">AL3</option>
@@ -135,6 +137,7 @@ export default function RegisterMemberPage() {
                   setFormData({ ...formData, jenisTerbina: e.target.value })
                 }
               >
+                <option value="">-- Pilih / Kosong --</option>
                 <option value="HLQ">HLQ</option>
                 <option value="SLM">SLM</option>
                 <option value="KLS">KLS</option>
@@ -152,6 +155,7 @@ export default function RegisterMemberPage() {
                   setFormData({ ...formData, pemberdayaan: e.target.value })
                 }
               >
+                <option value="">-- Pilih / Kosong --</option>
                 <option value="AKK">AKK</option>
                 <option value="AKD">AKD</option>
                 <option value="AKE">AKE</option>
@@ -174,6 +178,7 @@ export default function RegisterMemberPage() {
                   setFormData({ ...formData, prosesAl3: e.target.value })
                 }
               >
+                <option value="">-- Pilih / Kosong --</option>
                 <option value="A">A</option>
                 <option value="B">B</option>
                 <option value="C">C</option>
@@ -191,6 +196,7 @@ export default function RegisterMemberPage() {
                   setFormData({ ...formData, keterangan: e.target.value })
                 }
               >
+                <option value="">-- Pilih / Kosong --</option>
                 <option value="NON-BAYAR">NON-BAYAR</option>
                 <option value="BAYAR">BAYAR</option>
               </select>

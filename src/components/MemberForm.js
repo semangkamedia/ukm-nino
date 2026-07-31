@@ -60,6 +60,7 @@ export default function MemberForm({
               value={formData.jk}
               onChange={(e) => setFormData({ ...formData, jk: e.target.value })}
             >
+              <option value="">-- Pilih / Kosong --</option>
               <option value="LK">LK</option>
               <option value="PR">PR</option>
             </select>
@@ -71,6 +72,7 @@ export default function MemberForm({
               value={formData.status}
               onChange={(e) => setFormData({ ...formData, status: e.target.value })}
             >
+              <option value="">-- Pilih / Kosong --</option>
               <option value="AL1">AL1</option>
               <option value="AL2">AL2</option>
               <option value="AL3">AL3</option>
@@ -86,6 +88,7 @@ export default function MemberForm({
               value={formData.jenisTerbina}
               onChange={(e) => setFormData({ ...formData, jenisTerbina: e.target.value })}
             >
+              <option value="">-- Pilih / Kosong --</option>
               <option value="HLQ">HLQ</option>
               <option value="SLM">SLM</option>
               <option value="KLS">KLS</option>
@@ -99,6 +102,7 @@ export default function MemberForm({
               value={formData.pemberdayaan}
               onChange={(e) => setFormData({ ...formData, pemberdayaan: e.target.value })}
             >
+              <option value="">-- Pilih / Kosong --</option>
               <option value="AKK">AKK</option>
               <option value="AKD">AKD</option>
               <option value="AKE">AKE</option>
@@ -118,6 +122,7 @@ export default function MemberForm({
               value={formData.prosesAl3}
               onChange={(e) => setFormData({ ...formData, prosesAl3: e.target.value })}
             >
+              <option value="">-- Pilih / Kosong --</option>
               <option value="A">A</option>
               <option value="B">B</option>
               <option value="C">C</option>
@@ -131,6 +136,7 @@ export default function MemberForm({
               value={formData.keterangan}
               onChange={(e) => setFormData({ ...formData, keterangan: e.target.value })}
             >
+              <option value="">-- Pilih / Kosong --</option>
               <option value="NON-BAYAR">NON-BAYAR</option>
               <option value="BAYAR">BAYAR</option>
             </select>

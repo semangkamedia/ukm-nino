@@ -7,16 +7,16 @@ import MemberForm from "@/components/MemberForm";
 export default function CreateMemberPage() {
   const router = useRouter();
   const [formData, setFormData] = useState({
-    ukm: 0,
-    umkm: 0,
+    ukm: "",
+    umkm: "",
     nama: "",
-    jk: "LK",
-    status: "AL1",
-    jenisTerbina: "NON-BINA",
-    pemberdayaan: "NON-TUGAS",
-    prosesAl3: "A",
-    keterangan: "NON-BAYAR",
-    jumlahMajlis: 0,
+    jk: "",
+    status: "",
+    jenisTerbina: "",
+    pemberdayaan: "",
+    prosesAl3: "",
+    keterangan: "",
+    jumlahMajlis: "",
   });
   const [saving, setSaving] = useState(false);
 
